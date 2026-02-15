@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+Private Google-only bookmark manager with realtime updates.
 
-First, run the development server:
+## Features
+- Google OAuth login (Supabase Auth)
+- Add and delete bookmarks
+- Per-user privacy via RLS
+- Realtime updates across tabs
+- Clean, responsive UI
 
+## Tech Stack
+- Next.js (App Router)
+- Supabase (Auth, Postgres, Realtime)
+- Tailwind CSS
+
+## Local Setup
+1) Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2) Create `.env.local`:
+```
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3) Run the app:
+```bash
+npm run dev
+```
+Open http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase Setup
+### Table + RLS
+Run in Supabase SQL editor:
+```sql
+create table public.bookmarks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  title text not null,
+  url text not null,
+  created_at timestamptz not null default now()
+);
 
-## Learn More
+alter table public.bookmarks enable row level security;
 
-To learn more about Next.js, take a look at the following resources:
+create policy "Users can view their own bookmarks"
+on public.bookmarks
+for select
+using (auth.uid() = user_id);
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+create policy "Users can insert their own bookmarks"
+on public.bookmarks
+for insert
+with check (auth.uid() = user_id);
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+create policy "Users can delete their own bookmarks"
+on public.bookmarks
+for delete
+using (auth.uid() = user_id);
+```
 
-## Deploy on Vercel
+### Realtime
+If the Realtime toggle isn’t visible in the UI, run:
+```sql
+alter publication supabase_realtime add table public.bookmarks;
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Google OAuth
+1) Supabase → Auth → Providers → Google → Enable.
+2) Create OAuth client in Google Cloud Console.
+3) Add Supabase callback URL as an authorized redirect URI.
+4) Paste Client ID + Client Secret into Supabase.
+5) Supabase → Auth → URL Configuration:
+   - Site URL: `http://localhost:3000`
+   - Redirect URLs: `http://localhost:3000`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment (Vercel)
+1) Push repo to GitHub.
+2) Import into Vercel.
+3) Add env vars in Vercel:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4) Update Supabase Auth → URL Configuration with your Vercel URL.
+
+## Problems Faced + Solutions
+- **Supabase Google provider save failed (CORS / network)**: resolved by using incognito/no-extensions or a different network.
+- **Realtime toggle missing**: enabled realtime using SQL `alter publication supabase_realtime add table ...`.
+
+
