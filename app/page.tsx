@@ -219,19 +219,19 @@ export default function Home() {
               <div className="absolute right-8 top-12 z-10 w-[300px] rounded-3xl bg-white p-5 shadow-xl">
                 <div className="mt-3 rounded-2xl border border-slate-100 bg-slate-50 p-3">
                   <p className="text-xs font-semibold text-slate-900">
-                    Supabase Docs
+                    Kafka on the Shore
                   </p>
                   <p className="mt-1 text-[11px] text-slate-500">
-                    https://supabase.com/docs
+                  https://en.wikipedia.org/wiki/Kafka_on_the_Shore
                   </p>
                 </div>
               </div>
               <div className="absolute right-24 top-60 z-10 w-[300px] rounded-3xl bg-white p-5 shadow-xl">
                 <p className="text-xs font-semibold text-slate-900">
-                  Next.js App Router
+                  Atomic Habits
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  https://nextjs.org/docs/app
+                https://jamesclear.com/atomic-habits
                 </p>
               </div>
             </div>

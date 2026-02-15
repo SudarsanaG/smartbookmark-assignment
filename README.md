@@ -2,6 +2,10 @@
 
 Private Google-only bookmark manager with realtime updates.
 
+Live URL: https://smartbookmark-assignment.vercel.app/
+
+GitHub Repo: https://github.com/SudarsanaG/smartbookmark-assignment
+
 ## Features
 - Google OAuth login (Supabase Auth)
 - Add and delete bookmarks
@@ -86,7 +90,11 @@ alter publication supabase_realtime add table public.bookmarks;
 4) Update Supabase Auth → URL Configuration with your Vercel URL.
 
 ## Problems Faced + Solutions
-- **Supabase Google provider save failed (CORS / network)**: resolved by using incognito/no-extensions or a different network.
-- **Realtime toggle missing**: enabled realtime using SQL `alter publication supabase_realtime add table ...`.
+- **Supabase Google provider save failed (CORS / network)**: the Auth provider settings would not save due to a CORS error. Using an incognito window (no extensions) and switching networks allowed the request to reach `api.supabase.com`, after which the settings saved correctly.
+- **OAuth redirect mismatch**: Google OAuth login failed until the Supabase callback URL was added to Google Cloud’s Authorized Redirect URIs and the Vercel domain was added to Supabase Auth → URL Configuration.
+- **Realtime toggle missing in Supabase UI**: the Realtime tab wasn’t available in the dashboard, so realtime was enabled via SQL:
+  `alter publication supabase_realtime add table public.bookmarks;`
+- **Realtime delete not appearing across tabs**: delete events were not firing when the realtime subscription used a filtered `user_id` condition. Removing the filter and relying on RLS for data privacy fixed cross-tab updates.
+- **Vercel build failed with missing env vars**: the production build failed until `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` were added in Vercel → Project Settings → Environment Variables and the deployment was redeployed.
 
 
