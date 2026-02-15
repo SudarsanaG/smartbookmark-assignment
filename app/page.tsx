@@ -217,14 +217,14 @@ export default function Home() {
               <div className="absolute -right-16 -top-10 h-[520px] w-[420px] rotate-12 rounded-[64px] bg-linear-to-br from-indigo-400 via-violet-500 to-purple-600 shadow-2xl" />
               <div className="absolute right-[30px] top-[40px] h-[440px] w-[360px] rotate-12 rounded-[56px] bg-white/60 shadow-lg backdrop-blur-sm" />
               <div className="absolute right-8 top-12 z-10 w-[300px] rounded-3xl bg-white p-5 shadow-xl">
-              <div className="absolute right-24 top-60 z-10 w-[300px] rounded-3xl bg-white p-5 shadow-xl">
-                <p className="text-xs font-semibold text-slate-900">
-                  Kafka on the Shore
-                </p>
-                <p className="mt-1 text-[11px] text-slate-500">
-                https://en.wikipedia.org/wiki/Kafka_on_the_Shore
-                </p>
-              </div>
+                <div className="mt-3 rounded-2xl border border-slate-100 bg-slate-50 p-3">
+                  <p className="text-xs font-semibold text-slate-900">
+                    Kafka on the Shore
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-500">
+                  https://en.wikipedia.org/wiki/Kafka_on_the_Shore
+                  </p>
+                </div>
               </div>
               <div className="absolute right-24 top-60 z-10 w-[300px] rounded-3xl bg-white p-5 shadow-xl">
                 <p className="text-xs font-semibold text-slate-900">
